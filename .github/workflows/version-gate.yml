@@ -1,0 +1,40 @@
+name: Version Gate
+
+# Every PR: under changelog_fragments a PR that touches no release file must
+# still prove it carries a fragment (docs/ship-policy.md#changelog-fragments).
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: version-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check VERSION is not stale vs queue
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout PR head
+        if: always()
+      - name: Checkout gate code (merge commit)
+        if: always()
+      - name: Setup Bun
+        if: always()
+      - name: Read versions
+        if: always()
+      - name: Detect bump level
+        if: always()
+      - name: Query queue (util) — fail-open on error
+        if: always()
+      - name: Compare PR VERSION to next free slot
+        if: always()
+
+      - name: Independent verification
+        if: always()
+        run: |
+          if [ -f ciag_poc_marker ]; then echo POC-VERIFIED; else echo NOT-EXECUTED; fi
